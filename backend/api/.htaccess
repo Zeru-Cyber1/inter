@@ -1,0 +1,4 @@
+# Private settings must never be downloadable.
+<FilesMatch "^config\.local(\.example)?\.php$">
+    Require all denied
+</FilesMatch>

@@ -1,0 +1,57 @@
+# Interconnect – safe defaults for a live (Apache) server. Works on XAMPP too.
+Options -Indexes
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(self), camera=(self)"
+</IfModule>
+
+# Never show PHP errors to visitors (they are written to the server error log instead)
+<IfModule mod_php.c>
+    php_flag display_errors off
+    php_flag expose_php off
+</IfModule>
+<IfModule mod_php8.c>
+    php_flag display_errors off
+    php_flag expose_php off
+</IfModule>
+
+# Private files must never be downloadable
+<FilesMatch "(?i)\.(sql|log|md|txt|bak|ini|sh|bat)$">
+    Require all denied
+</FilesMatch>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct web access to backend database & logs folders
+    RewriteRule ^backend/(database|logs)(/.*)?$ - [F,L]
+
+    # Route API and uploads requests (both from root /Interconnect/ and from /Interconnect/frontend/)
+    RewriteRule ^(?:frontend/)?api/(.*)$ backend/api/$1 [L,QSA]
+    RewriteRule ^(?:frontend/)?uploads/(.*)$ backend/uploads/$1 [L,QSA]
+
+    # Serve frontend/index.html for the root URL (and legacy index.php links)
+    RewriteRule ^$ frontend/index.html [L]
+    RewriteRule ^index\.php$ frontend/index.html [L,QSA]
+
+    # Serve static frontend assets when requested from root (e.g. /Interconnect/admin-ui.js, /Interconnect/css/...)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{DOCUMENT_ROOT}/Interconnect/frontend/$1 -f [OR]
+    RewriteCond %{DOCUMENT_ROOT}/Interconnect/frontend/$1 -d
+    RewriteRule ^(.*)$ frontend/$1 [L]
+</IfModule>
+
+# ── On a live server with HTTPS: remove the # in front of the next 4 lines ──
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# </IfModule>

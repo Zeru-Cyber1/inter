@@ -1,0 +1,2 @@
+# SQL files describe the whole database: never serve them.
+Require all denied

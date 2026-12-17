@@ -1,0 +1,21 @@
+
+# Private configuration
+backend/api/config.local.php
+.env
+.env.*
+
+# Logs
+*.log
+logs/
+
+# Private user uploads
+backend/uploads/
+uploads/
+
+# Temporary files
+tmp/
+temp/
+
+# System files
+.DS_Store
+Thumbs.db

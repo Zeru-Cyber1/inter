@@ -1,4 +1,4 @@
-/* Interconnect - Logistics page: logistics providers (carriers), contact buttons, delivery confirmation.
+﻿/* Interconnect - Logistics page: logistics providers (carriers), contact buttons, delivery confirmation.
    Loaded by index.php just before </body>. It replaces renderLogistics / logisticsNextAction.
 
    Who does what
@@ -10,7 +10,7 @@
 (function () {
   var st = document.createElement('style');
   st.textContent = `
-  :root { --cbtn:28px; --cgap:4px; }  /* ← CHANGE THESE TWO: button size and gap between buttons */
+  :root { --cbtn:28px; --cgap:4px; }  /* â† CHANGE THESE TWO: button size and gap between buttons */
   .contact-cell { min-width:0; max-width:100%; }
   .contact-row { margin-bottom:5px; }
   .contact-row:last-child { margin-bottom:0; }
@@ -60,7 +60,7 @@
   }
 })();
 
-/* ───────────── registered logistics providers (always visible, even without orders) ───────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ registered logistics providers (always visible, even without orders) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function lgMountProviders() {
   var page = document.getElementById('page-logistics');
   if (!page || document.getElementById('lgProvidersBox')) return;
@@ -81,20 +81,20 @@ async function lgLoadProviders() {
     if (!j.success) { box.style.display = 'none'; return; }
     window.__lgProviders = j.carriers || [];
     var list = window.__lgProviders;
-    box.innerHTML = '<h3><span>🚚 Registered logistics providers</span><span class="text-muted" style="font-size:12px;font-family:inherit;">' + list.length + '</span></h3>' +
+    box.innerHTML = '<h3><span>ðŸšš Registered logistics providers</span><span class="text-muted" style="font-size:12px;font-family:inherit;">' + list.length + '</span></h3>' +
       (list.length ? '<div class="lg-prov-list">' + list.map(function (c) {
         var tel = String(c.phone || '').replace(/[^\d+]/g, '');
         return '<div class="lg-prov-item"><div class="nm">' + escapeHtml(c.name) + '</div>' +
-          '<div class="meta">' + escapeHtml([c.organization, c.phone].filter(Boolean).join(' · ') || '—') + '</div>' +
+          '<div class="meta">' + escapeHtml([c.organization, c.phone].filter(Boolean).join(' Â· ') || 'â€”') + '</div>' +
           '<div style="margin:-4px 0 8px">' + lgRatingBadge(c.avg_rating, Number(c.review_count)) + '</div>' +
           '<div class="contact-btns">' +
-          '<button type="button" class="contact-btn" title="Send a message" onclick="messageUser(' + c.id + ')">💬</button>' +
-          (c.email ? '<a class="contact-btn" title="Email" href="mailto:' + escapeHtml(c.email) + '">✉️</a>' : '<span class="contact-btn disabled">✉️</span>') +
-          (tel ? '<a class="contact-btn" title="Call ' + escapeHtml(c.phone) + '" href="tel:' + escapeHtml(tel) + '">📞</a>' : '<span class="contact-btn disabled">📞</span>') +
-          '<button type="button" class="contact-btn" title="Start a video call" onclick="startDirectVideoCall(' + c.id + ')">🎥</button>' +
+          '<button type="button" class="contact-btn" title="Send a message" onclick="messageUser(' + c.id + ')">ðŸ’¬</button>' +
+          (c.email ? '<a class="contact-btn" title="Email" href="mailto:' + escapeHtml(c.email) + '">âœ‰ï¸</a>' : '<span class="contact-btn disabled">âœ‰ï¸</span>') +
+          (tel ? '<a class="contact-btn" title="Call ' + escapeHtml(c.phone) + '" href="tel:' + escapeHtml(tel) + '">ðŸ“ž</a>' : '<span class="contact-btn disabled">ðŸ“ž</span>') +
+          '<button type="button" class="contact-btn" title="Start a video call" onclick="startDirectVideoCall(' + c.id + ')">ðŸŽ¥</button>' +
           '</div></div>';
       }).join('') + '</div>' : '<div class="text-muted" style="font-size:13px;">No logistics provider has registered yet. They appear here as soon as they register.</div>') +
-      (lgIsCoop() ? '<div class="text-muted" style="font-size:11.5px;margin-top:10px;">To use one for an order: press “🚚 Use logistics provider” on a confirmed order below.</div>' : '');
+      (lgIsCoop() ? '<div class="text-muted" style="font-size:11.5px;margin-top:10px;">To use one for an order: press â€œðŸšš Use logistics providerâ€ on a confirmed order below.</div>' : '');
     box.style.display = '';
   } catch (e) { box.style.display = 'none'; }
 }
@@ -104,13 +104,13 @@ async function startDirectVideoCall(toId) {
   var link = 'https://meet.jit.si/Interconnect-' + rnd;
   var win = window.open(link, '_blank', 'noopener');
   try {
-    var j = await lgPost('api/send_message.php', { receiver_id: toId, message: '🎥 Video call invitation: ' + link });
-    showToast(j.success ? '🎥 Call started. They got the link in Messages.' : '⚠️ Call opened, but the invitation was not sent: ' + (j.message || ''));
-  } catch (e) { showToast('⚠️ Call opened, but the invitation could not be sent.'); }
-  if (!win) showToast('⚠️ Your browser blocked the call window. Allow pop-ups and try again.');
+    var j = await lgPost('api/send_message.php', { receiver_id: toId, message: 'ðŸŽ¥ Video call invitation: ' + link });
+    showToast(j.success ? 'ðŸŽ¥ Call started. They got the link in Messages.' : 'âš ï¸ Call opened, but the invitation was not sent: ' + (j.message || ''));
+  } catch (e) { showToast('âš ï¸ Call opened, but the invitation could not be sent.'); }
+  if (!win) showToast('âš ï¸ Your browser blocked the call window. Allow pop-ups and try again.');
 }
 
-/* ───────────── small helpers ───────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ small helpers â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function lgRole() { return normalizeText(currentOrdersRole); }
 function lgIsCarrier() { return lgRole() === 'logistics'; }
 function lgIsCoop() { return lgRole() === 'cooperative admin' || lgRole() === 'system admin'; }
@@ -128,10 +128,10 @@ async function lgPost(url, data) {
 async function lgRun(url, data, okIcon) {
   try {
     var j = await lgPost(url, data);
-    showToast((j.success ? (okIcon || '✅') : '⚠️') + ' ' + j.message);
+    showToast((j.success ? (okIcon || 'âœ…') : 'âš ï¸') + ' ' + j.message);
     return j;
   } catch (e) {
-    showToast('⚠️ Cannot connect to the server.');
+    showToast('âš ï¸ Cannot connect to the server.');
     return { success: false };
   } finally {
     loadLogistics();
@@ -139,7 +139,7 @@ async function lgRun(url, data, okIcon) {
   }
 }
 
-/* ───────────── actions ───────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ actions â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function carrierAccept(id) {
   if (!confirm('Accept delivery job ' + lgRef(id) + '?')) return;
   lgRun('api/carrier_actions.php', { action: 'accept', order_id: id });
@@ -176,10 +176,10 @@ async function openDispatchModal(orderId) {
   var order = lgOrder(orderId);
   if (!order) return;
   var el = lgEnsureModal('modal-lgDispatch',
-    '<div class="modal-title">🚚 Logistics provider for ' + lgRef(orderId) + '</div>' +
-    '<p class="text-muted" style="font-size:13px;line-height:1.6;margin-bottom:10px;">' + escapeHtml(order.product_name || '') + ' → ' + escapeHtml(order.delivery_address || '') + '</p>' +
+    '<div class="modal-title">ðŸšš Logistics provider for ' + lgRef(orderId) + '</div>' +
+    '<p class="text-muted" style="font-size:13px;line-height:1.6;margin-bottom:10px;">' + escapeHtml(order.product_name || '') + ' â†’ ' + escapeHtml(order.delivery_address || '') + '</p>' +
     '<div class="form-group"><label class="form-label">Registered logistics provider</label>' +
-    '<select class="form-control" id="lgCarrierSelect"><option value="">Loading…</option></select></div>' +
+    '<select class="form-control" id="lgCarrierSelect"><option value="">Loadingâ€¦</option></select></div>' +
     '<div class="text-muted" style="font-size:11.5px;margin-bottom:6px;" id="lgCarrierHint">The provider will be notified and must accept the job. After that the provider delivers it and updates the status.</div>' +
     '<div class="modal-footer">' +
     '<button type="button" class="btn btn-ghost" onclick="document.getElementById(\'modal-lgDispatch\').classList.remove(\'open\')">Cancel</button>' +
@@ -197,7 +197,7 @@ async function openDispatchModal(orderId) {
     list.forEach(function (c) {
       var o = document.createElement('option');
       o.value = c.id;
-      o.textContent = c.name + (c.organization ? ' — ' + c.organization : '') + (c.phone ? ' (' + c.phone + ')' : '') + (Number(c.review_count) ? '  ★ ' + Number(c.avg_rating).toFixed(1) + ' (' + c.review_count + ')' : '  — no ratings yet');
+      o.textContent = c.name + (c.organization ? ' â€” ' + c.organization : '') + (c.phone ? ' (' + c.phone + ')' : '') + (Number(c.review_count) ? '  â˜… ' + Number(c.avg_rating).toFixed(1) + ' (' + c.review_count + ')' : '  â€” no ratings yet');
       if (Number(order.carrier_id) === Number(c.id)) o.selected = true;
       sel.appendChild(o);
     });
@@ -208,10 +208,10 @@ async function lgSendRequest(orderId) {
   var carrierId = document.getElementById('lgCarrierSelect').value;
   if (!carrierId) return;
   document.getElementById('modal-lgDispatch').classList.remove('open');
-  lgRun('api/carrier_actions.php', { action: 'request_delivery', order_id: orderId, carrier_id: carrierId }, '🚚');
+  lgRun('api/carrier_actions.php', { action: 'request_delivery', order_id: orderId, carrier_id: carrierId }, 'ðŸšš');
 }
 
-/* ───────────── contact: message / email / phone / video ───────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ contact: message / email / phone / video â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 async function messageUser(userId) {
   navigate('messages', document.querySelector('.nav-item[onclick*="\'messages\'"]'));
   try { await loadMessageContacts(); await openConversation(userId); } catch (e) { console.error(e); }
@@ -223,18 +223,18 @@ async function startVideoCall(orderId, toId) {
   var link = 'https://meet.jit.si/Interconnect-ORD' + String(orderId).padStart(5, '0') + '-' + order.video_token;
   var win = window.open(link, '_blank', 'noopener');
   try {
-    var j = await lgPost('api/send_message.php', { receiver_id: toId, message: '🎥 Video call invitation for order ' + lgRef(orderId) + ': ' + link });
-    showToast(j.success ? '🎥 Call started. They got the link in Messages.' : '⚠️ Call opened, but the invitation was not sent: ' + (j.message || ''));
-  } catch (e) { showToast('⚠️ Call opened, but the invitation could not be sent.'); }
-  if (!win) showToast('⚠️ Your browser blocked the call window. Allow pop-ups and try again.');
+    var j = await lgPost('api/send_message.php', { receiver_id: toId, message: 'ðŸŽ¥ Video call invitation for order ' + lgRef(orderId) + ': ' + link });
+    showToast(j.success ? 'ðŸŽ¥ Call started. They got the link in Messages.' : 'âš ï¸ Call opened, but the invitation was not sent: ' + (j.message || ''));
+  } catch (e) { showToast('âš ï¸ Call opened, but the invitation could not be sent.'); }
+  if (!win) showToast('âš ï¸ Your browser blocked the call window. Allow pop-ups and try again.');
 }
 function lgContactRow(p, orderId) {
   var tel = String(p.phone || '').replace(/[^\d+]/g, '');
-  var mail = p.email ? '<a class="contact-btn" title="Email ' + escapeHtml(p.name) + '" href="mailto:' + escapeHtml(p.email) + '?subject=' + encodeURIComponent('Order ' + lgRef(orderId)) + '">✉️</a>' : '<span class="contact-btn disabled">✉️</span>';
-  var call = tel ? '<a class="contact-btn" title="Call ' + escapeHtml(p.phone) + '" href="tel:' + escapeHtml(tel) + '">📞</a>' : '<span class="contact-btn disabled">📞</span>';
+  var mail = p.email ? '<a class="contact-btn" title="Email ' + escapeHtml(p.name) + '" href="mailto:' + escapeHtml(p.email) + '?subject=' + encodeURIComponent('Order ' + lgRef(orderId)) + '">âœ‰ï¸</a>' : '<span class="contact-btn disabled">âœ‰ï¸</span>';
+  var call = tel ? '<a class="contact-btn" title="Call ' + escapeHtml(p.phone) + '" href="tel:' + escapeHtml(tel) + '">ðŸ“ž</a>' : '<span class="contact-btn disabled">ðŸ“ž</span>';
   return '<div class="contact-row"><div class="contact-name">' + escapeHtml(p.name) + ' <span class="contact-role">' + p.label + '</span></div><div class="contact-btns">' +
-    '<button type="button" class="contact-btn" title="Send a message" onclick="messageUser(' + p.id + ')">💬</button>' + mail + call +
-    '<button type="button" class="contact-btn" title="Start a video call" onclick="startVideoCall(' + orderId + ',' + p.id + ')">🎥</button></div></div>';
+    '<button type="button" class="contact-btn" title="Send a message" onclick="messageUser(' + p.id + ')">ðŸ’¬</button>' + mail + call +
+    '<button type="button" class="contact-btn" title="Start a video call" onclick="startVideoCall(' + orderId + ',' + p.id + ')">ðŸŽ¥</button></div></div>';
 }
 // Communication on this page is only with the registered logistics provider of the order:
 //   cooperative / buyer  -> the provider (once one is chosen)
@@ -259,21 +259,21 @@ function orderContactCell(order) {
   var parties = lgParties(order);
   if (!parties.length) return '<div class="await-note">' + (lgIsCarrier() ? 'Accept the job to see contacts' : 'Available once a logistics provider is chosen') + '</div>';
   var fin2 = normalizeText(order.status);
-  return (fin2 === 'delivered' ? '<div class="received-note" style="margin-bottom:6px">✓ Delivery completed</div>' : '') + '<div class="contact-cell">' + parties.map(function (p) { return lgContactRow(p, Number(order.id)); }).join('') + '</div>';
+  return (fin2 === 'delivered' ? '<div class="received-note" style="margin-bottom:6px">âœ“ Delivery completed</div>' : '') + '<div class="contact-cell">' + parties.map(function (p) { return lgContactRow(p, Number(order.id)); }).join('') + '</div>';
 }
 
-/* ───────────── job details (for providers) ───────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ job details (for providers) â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function lgDetails(id) {
   var o = lgOrder(id);
   if (!o) return;
-  var pickup = [o.supplier_org || o.supplier_name, o.pickup_location].filter(Boolean).join(' — ') || '-';
+  var pickup = [o.supplier_org || o.supplier_name, o.pickup_location].filter(Boolean).join(' â€” ') || '-';
   var el = lgEnsureModal('modal-lgDetails',
-    '<div class="modal-title">📦 Delivery job ' + lgRef(id) + '</div>' +
+    '<div class="modal-title">ðŸ“¦ Delivery job ' + lgRef(id) + '</div>' +
     '<div class="lg-detail-grid">' +
     '<div><div class="detail-label">Product</div><div class="detail-value">' + escapeHtml(o.product_name || '-') + '</div></div>' +
     '<div><div class="detail-label">Quantity</div><div class="detail-value">' + Number(o.quantity || 0).toLocaleString() + ' ' + escapeHtml(productUnitLabel(o.unit || 'kg')) + '</div></div>' +
     '<div class="full"><div class="detail-label">Pick up from</div><div class="detail-value">' + escapeHtml(pickup) + '</div></div>' +
-    '<div class="full"><div class="detail-label">Deliver to</div><div class="detail-value">' + escapeHtml(o.delivery_address || '-') + ' <a href="' + mapLink(o.delivery_address) + '" target="_blank" rel="noopener">📍 map</a></div></div>' +
+    '<div class="full"><div class="detail-label">Deliver to</div><div class="detail-value">' + escapeHtml(o.delivery_address || '-') + ' <a href="' + mapLink(o.delivery_address) + '" target="_blank" rel="noopener">ðŸ“ map</a></div></div>' +
     '<div><div class="detail-label">Delivery date</div><div class="detail-value">' + formatOrderDate(o.delivery_date) + '</div></div>' +
     '<div><div class="detail-label">Status</div><div class="detail-value">' + escapeHtml(o.status || '') + '</div></div>' +
     (o.special_instructions ? '<div class="full"><div class="detail-label">Notes</div><div class="detail-value">' + escapeHtml(o.special_instructions) + '</div></div>' : '') +
@@ -286,7 +286,7 @@ function lgViewBtn(id) {
     : '<button type="button" class="btn btn-ghost btn-sm" onclick="viewOrderDetails(' + id + ')">View</button>';
 }
 
-/* ───────────── buttons in the Action column ───────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ buttons in the Action column â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function logisticsNextAction(order) {
   var status = normalizeText(order.status || 'Pending');
   var id = Number(order.id || 0);
@@ -295,46 +295,46 @@ function logisticsNextAction(order) {
   var rows = [];
 
   if (lgIsCarrier()) {
-    if (order.is_open) rows.push('<button type="button" class="btn btn-primary btn-sm" onclick="carrierAccept(' + id + ')">✓ Accept job</button>');
-    else if (order.is_offered) rows.push('<button type="button" class="btn btn-primary btn-sm" onclick="carrierAccept(' + id + ')">✓ Accept</button><button type="button" class="btn btn-ghost btn-sm" onclick="carrierDecline(' + id + ')">Decline</button>');
-    else if (status === 'confirmed') rows.push('<button type="button" class="btn btn-primary btn-sm" onclick="setDeliveryStatus(' + id + ',\'In Transit\')">▶ Start delivery</button><button type="button" class="btn btn-ghost btn-sm" onclick="carrierDecline(' + id + ')">Release</button>');
-    else if (status === 'in transit') rows.push('<button type="button" class="btn btn-primary btn-sm" onclick="setDeliveryStatus(' + id + ',\'Delivered\')">✓ Mark delivered</button>');
-    else if (status === 'delivered') rows.push(order.received_at ? '<div class="received-note">✓ Buyer confirmed receipt</div>' : '<div class="await-note">Waiting for buyer to confirm</div>');
+    if (order.is_open) rows.push('<button type="button" class="btn btn-primary btn-sm" onclick="carrierAccept(' + id + ')">âœ“ Accept job</button>');
+    else if (order.is_offered) rows.push('<button type="button" class="btn btn-primary btn-sm" onclick="carrierAccept(' + id + ')">âœ“ Accept</button><button type="button" class="btn btn-ghost btn-sm" onclick="carrierDecline(' + id + ')">Decline</button>');
+    else if (status === 'confirmed') rows.push('<button type="button" class="btn btn-primary btn-sm" onclick="setDeliveryStatus(' + id + ',\'In Transit\')">â–¶ Start delivery</button><button type="button" class="btn btn-ghost btn-sm" onclick="carrierDecline(' + id + ')">Release</button>');
+    else if (status === 'in transit') rows.push('<button type="button" class="btn btn-primary btn-sm" onclick="setDeliveryStatus(' + id + ',\'Delivered\')">âœ“ Mark delivered</button>');
+    else if (status === 'delivered') rows.push(order.received_at ? '<div class="received-note">âœ“ Buyer confirmed receipt</div>' : '<div class="await-note">Waiting for buyer to confirm</div>');
     return '<div class="lg-actions"><div class="row">' + rows.join('') + '</div>' + view + '</div>';
   }
 
   if (lgIsCoop()) {
     if (status === 'confirmed') {
       if (accepted) rows.push('<div class="carrier-note">Logistics provider is handling this</div>');
-      else rows.push('<button type="button" class="btn btn-primary btn-sm" onclick="openDispatchModal(' + id + ')">🚚 ' + (order.carrier_id ? 'Change provider' : 'Choose logistics provider') + '</button>');
+      else rows.push('<button type="button" class="btn btn-primary btn-sm" onclick="openDispatchModal(' + id + ')">ðŸšš ' + (order.carrier_id ? 'Change provider' : 'Choose logistics provider') + '</button>');
     } else if (status === 'delivered') {
-      rows.push(order.received_at ? '<div class="received-note">✓ Buyer confirmed receipt</div>' : '<div class="await-note">Waiting for buyer to confirm</div>');
+      rows.push(order.received_at ? '<div class="received-note">âœ“ Buyer confirmed receipt</div>' : '<div class="await-note">Waiting for buyer to confirm</div>');
     }
     return '<div class="lg-actions"><div class="row">' + rows.join('') + '</div>' + view + '</div>';
   }
 
   // buyer
   if (status === 'delivered') {
-    rows.push(order.received_at ? '<div class="received-note">✓ Received</div>' : '<button type="button" class="btn btn-primary btn-sm" onclick="confirmDelivery(' + id + ')">✓ Confirm received</button>');
+    rows.push(order.received_at ? '<div class="received-note">âœ“ Received</div>' : '<button type="button" class="btn btn-primary btn-sm" onclick="confirmDelivery(' + id + ')">âœ“ Confirm received</button>');
     if (order.carrier_id) {
       rows.push(order.carrier_rating
         ? '<div class="received-note" title="Your rating">' + lgStars(order.carrier_rating) + '</div>'
-        : '<button type="button" class="btn btn-ghost btn-sm" onclick="openRateModal(' + id + ')">⭐ Rate provider</button>');
+        : '<button type="button" class="btn btn-ghost btn-sm" onclick="openRateModal(' + id + ')">â­ Rate provider</button>');
     }
   }
   return '<div class="lg-actions"><div class="row">' + rows.join('') + '</div>' + view + '</div>';
 }
 
-/* ───────────── the table ───────────── */
+/* â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ the table â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 function lgCarrierNote(order) {
   if (lgIsCarrier()) {
-    if (order.is_open) return '<div class="carrier-note">🔎 Open job</div>';
-    if (order.is_offered) return '<div class="carrier-note">📨 Offered to you</div>';
-    return '<div class="carrier-note">🚚 Your delivery</div>';
+    if (order.is_open) return '<div class="carrier-note">ðŸ”Ž Open job</div>';
+    if (order.is_offered) return '<div class="carrier-note">ðŸ“¨ Offered to you</div>';
+    return '<div class="carrier-note">ðŸšš Your delivery</div>';
   }
-  if (order.carrier_id && order.carrier_accepted) return '<div class="carrier-note">🚚 ' + escapeHtml(order.carrier_name || 'Logistics') + '</div>';
-  if (order.carrier_id) return '<div class="carrier-note">📨 Offered to ' + escapeHtml(order.carrier_name || 'a provider') + '</div>';
-  if (order.dispatched_at && normalizeText(order.status) === 'confirmed') return '<div class="carrier-note">🔎 Open to all providers</div>';
+  if (order.carrier_id && order.carrier_accepted) return '<div class="carrier-note">ðŸšš ' + escapeHtml(order.carrier_name || 'Logistics') + '</div>';
+  if (order.carrier_id) return '<div class="carrier-note">ðŸ“¨ Offered to ' + escapeHtml(order.carrier_name || 'a provider') + '</div>';
+  if (order.dispatched_at && normalizeText(order.status) === 'confirmed') return '<div class="carrier-note">ðŸ”Ž Open to all providers</div>';
   return '';
 }
 
@@ -374,7 +374,7 @@ function renderLogistics(orders) {
     : (lgIsCoop() ? 'Send confirmed orders for delivery and follow them to the buyer' : 'Track your orders and confirm when they arrive');
 
   if (!orders.length) {
-    body.innerHTML = '<tr><td colspan="6"><div class="logistics-empty"><div class="order-empty-icon">' + (carrier ? '🚚' : '📦') + '</div><h3 style="font-family:\'Playfair Display\',serif;margin-bottom:6px;color:var(--soil);">' +
+    body.innerHTML = '<tr><td colspan="6"><div class="logistics-empty"><div class="order-empty-icon">' + (carrier ? 'ðŸšš' : 'ðŸ“¦') + '</div><h3 style="font-family:\'Playfair Display\',serif;margin-bottom:6px;color:var(--soil);">' +
       (carrier ? 'No delivery jobs yet' : 'No deliveries found') + '</h3><p class="text-muted">' +
       (carrier ? 'When a cooperative requests a delivery, the job appears here.' : 'Orders will appear here after they are placed.') + '</p></div></td></tr>';
     return;
@@ -390,8 +390,8 @@ function renderLogistics(orders) {
     var meta = carrier ? ('From ' + escapeHtml(from || '-')) : escapeHtml(orderPartyName(order));
     return '<tr>' +
       '<td><span class="shipment-id">SHP-' + String(id).padStart(5, '0') + '</span><div class="order-meta">' + lgRef(id) + '</div></td>' +
-      '<td><span class="order-product-name">' + escapeHtml(order.product_name || '-') + '</span><div class="order-meta">' + qty + ' ' + unit + ' · ' + meta + '</div></td>' +
-      '<td>' + escapeHtml(order.delivery_address || '-') + (order.delivery_address ? '<div class="order-meta"><a href="' + mapLink(order.delivery_address) + '" target="_blank" rel="noopener">📍 Open map</a></div>' : '') + '<div class="order-meta lg-date">📅 ' + formatOrderDate(order.delivery_date) + '</div></td>' +
+      '<td><span class="order-product-name">' + escapeHtml(order.product_name || '-') + '</span><div class="order-meta">' + qty + ' ' + unit + ' Â· ' + meta + '</div></td>' +
+      '<td>' + escapeHtml(order.delivery_address || '-') + (order.delivery_address ? '<div class="order-meta"><a href="' + mapLink(order.delivery_address) + '" target="_blank" rel="noopener">ðŸ“ Open map</a></div>' : '') + '<div class="order-meta lg-date">ðŸ“… ' + formatOrderDate(order.delivery_date) + '</div></td>' +
       '<td class="lg-statuscell"><div class="lg-st-top"><span class="badge ' + logisticsStatusClass(status) + '">' + escapeHtml(status) + '</span><strong class="lg-st-pct">' + pct + '%</strong></div>' +
       '<div class="shipment-progress-line"><div class="shipment-progress-fill" style="width:' + pct + '%"></div></div>' + lgCarrierNote(order) + '</td>' +
       '<td>' + orderContactCell(order) + '</td>' +
@@ -401,14 +401,14 @@ function renderLogistics(orders) {
 
 
 
-/* ═════════════ Rating the logistics provider ═════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â• Rating the logistics provider â•â•â•â•â•â•â•â•â•â•â•â•â• */
 function lgStars(n, size) {
   n = Math.round(Number(n) || 0);
-  return '<span style="color:#d99a00;letter-spacing:1px;' + (size ? 'font-size:' + size + 'px;' : '') + '">' + '★'.repeat(n) + '<span style="color:#d8cdb8">' + '★'.repeat(5 - n) + '</span></span>';
+  return '<span style="color:#d99a00;letter-spacing:1px;' + (size ? 'font-size:' + size + 'px;' : '') + '">' + 'â˜…'.repeat(n) + '<span style="color:#d8cdb8">' + 'â˜…'.repeat(5 - n) + '</span></span>';
 }
 function lgRatingBadge(avg, cnt) {
   if (!cnt) return '<span class="text-muted" style="font-size:11.5px">No ratings yet</span>';
-  return '<span style="font-size:12px;font-weight:600;color:var(--soil)">★ ' + Number(avg).toFixed(1) + '</span> <span class="text-muted" style="font-size:11.5px">(' + cnt + ')</span>';
+  return '<span style="font-size:12px;font-weight:600;color:var(--soil)">â˜… ' + Number(avg).toFixed(1) + '</span> <span class="text-muted" style="font-size:11.5px">(' + cnt + ')</span>';
 }
 var lgRateValue = 0;
 function openRateModal(orderId) {
@@ -416,10 +416,10 @@ function openRateModal(orderId) {
   if (!o) return;
   lgRateValue = 0;
   var el = lgEnsureModal('modal-lgRate',
-    '<div class="modal-title">⭐ Rate ' + escapeHtml(o.carrier_name || 'the logistics provider') + '</div>' +
-    '<p class="text-muted" style="font-size:13px;margin-bottom:10px;">' + lgRef(orderId) + ' · ' + escapeHtml(o.product_name || '') + '</p>' +
+    '<div class="modal-title">â­ Rate ' + escapeHtml(o.carrier_name || 'the logistics provider') + '</div>' +
+    '<p class="text-muted" style="font-size:13px;margin-bottom:10px;">' + lgRef(orderId) + ' Â· ' + escapeHtml(o.product_name || '') + '</p>' +
     '<div id="lgRateStars" style="display:flex;gap:6px;justify-content:center;font-size:38px;margin:6px 0 12px;">' +
-    [1, 2, 3, 4, 5].map(function (i) { return '<span data-v="' + i + '" role="button" tabindex="0" style="cursor:pointer;color:#d8cdb8;user-select:none" onclick="lgPickStar(' + i + ')">★</span>'; }).join('') + '</div>' +
+    [1, 2, 3, 4, 5].map(function (i) { return '<span data-v="' + i + '" role="button" tabindex="0" style="cursor:pointer;color:#d8cdb8;user-select:none" onclick="lgPickStar(' + i + ')">â˜…</span>'; }).join('') + '</div>' +
     '<div class="form-group"><label class="form-label">Comment (optional)</label><textarea class="form-control" id="lgRateText" rows="3" maxlength="1000" placeholder="Was the delivery on time and safe?"></textarea></div>' +
     '<div class="modal-footer"><button type="button" class="btn btn-ghost" onclick="document.getElementById(\'modal-lgRate\').classList.remove(\'open\')">Cancel</button>' +
     '<button type="button" class="btn btn-primary" onclick="lgSubmitRating(' + orderId + ')">Submit rating</button></div>');
@@ -430,13 +430,13 @@ function lgPickStar(v) {
   document.querySelectorAll('#lgRateStars span').forEach(function (e) { e.style.color = Number(e.getAttribute('data-v')) <= v ? '#d99a00' : '#d8cdb8'; });
 }
 async function lgSubmitRating(orderId) {
-  if (!lgRateValue) { showToast('⚠️ Please choose 1 to 5 stars.'); return; }
+  if (!lgRateValue) { showToast('âš ï¸ Please choose 1 to 5 stars.'); return; }
   var text = (document.getElementById('lgRateText') || {}).value || '';
   document.getElementById('modal-lgRate').classList.remove('open');
-  await lgRun('api/carrier_reviews.php', { action: 'submit', order_id: orderId, rating: lgRateValue, review_text: text }, '⭐');
+  await lgRun('api/carrier_reviews.php', { action: 'submit', order_id: orderId, rating: lgRateValue, review_text: text }, 'â­');
 }
 
-/* ═════════════ Carrier Dashboard ═════════════ */
+/* â•â•â•â•â•â•â•â•â•â•â•â•â• Carrier Dashboard â•â•â•â•â•â•â•â•â•â•â•â•â• */
 (function () {
   var css = document.createElement('style');
   css.textContent = '.cd-grid{display:grid;grid-template-columns:repeat(4,1fr)}' +
@@ -451,15 +451,15 @@ async function lgSubmitRating(orderId) {
     var pg = document.createElement('div');
     pg.className = 'page'; pg.id = 'page-carrierDash';
     pg.innerHTML = '<div class="section-head"><div><h2 id="cdGreeting">Delivery Dashboard</h2><p>Your delivery jobs at a glance</p></div>' +
-      '<button class="btn btn-primary" type="button" onclick="loadCarrierDash()">↻ Refresh</button></div>' +
+      '<button class="btn btn-primary" type="button" onclick="loadCarrierDash()">â†» Refresh</button></div>' +
       '<div class="cd-grid">' +
-      '<div class="stat-card amber"><div class="stat-icon">🔎</div><div class="stat-val" id="cdOpen">0</div><div class="stat-label">Open jobs</div></div>' +
-      '<div class="stat-card blue"><div class="stat-icon">✅</div><div class="stat-val" id="cdAccepted">0</div><div class="stat-label">Accepted (ready to start)</div></div>' +
-      '<div class="stat-card red"><div class="stat-icon">🚚</div><div class="stat-val" id="cdTransit">0</div><div class="stat-label">In transit</div></div>' +
-      '<div class="stat-card green"><div class="stat-icon">📦</div><div class="stat-val" id="cdDone">0</div><div class="stat-label">Completed</div></div></div>' +
-      '<div class="card"><div class="card-header"><h3>⭐ My rating</h3><span id="cdRatingSummary" class="text-muted" style="font-size:13px">—</span></div><div id="cdReviews" class="cd-empty">No ratings yet.</div></div>' +
-      '<div class="card"><div class="card-header"><h3>Open &amp; offered jobs</h3></div><div id="cdOpenList" class="cd-empty">Loading…</div></div>' +
-      '<div class="card"><div class="card-header"><h3>My active deliveries</h3><a href="#" onclick="navigate(\'logistics\',document.querySelector(\'.nav-item[onclick*=&quot;logistics&quot;]\'));return false;" style="font-size:13px">All jobs →</a></div><div id="cdActiveList" class="cd-empty">Loading…</div></div>';
+      '<div class="stat-card amber"><div class="stat-icon">ðŸ”Ž</div><div class="stat-val" id="cdOpen">0</div><div class="stat-label">Open jobs</div></div>' +
+      '<div class="stat-card blue"><div class="stat-icon">âœ…</div><div class="stat-val" id="cdAccepted">0</div><div class="stat-label">Accepted (ready to start)</div></div>' +
+      '<div class="stat-card red"><div class="stat-icon">ðŸšš</div><div class="stat-val" id="cdTransit">0</div><div class="stat-label">In transit</div></div>' +
+      '<div class="stat-card green"><div class="stat-icon">ðŸ“¦</div><div class="stat-val" id="cdDone">0</div><div class="stat-label">Completed</div></div></div>' +
+      '<div class="card"><div class="card-header"><h3>â­ My rating</h3><span id="cdRatingSummary" class="text-muted" style="font-size:13px">â€”</span></div><div id="cdReviews" class="cd-empty">No ratings yet.</div></div>' +
+      '<div class="card"><div class="card-header"><h3>Open &amp; offered jobs</h3></div><div id="cdOpenList" class="cd-empty">Loadingâ€¦</div></div>' +
+      '<div class="card"><div class="card-header"><h3>My active deliveries</h3><a href="#" onclick="navigate(\'logistics\',document.querySelector(\'.nav-item[onclick*=&quot;logistics&quot;]\'));return false;" style="font-size:13px">All jobs â†’</a></div><div id="cdActiveList" class="cd-empty">Loadingâ€¦</div></div>';
     main.appendChild(pg);
   }
   var nav = document.querySelector('.sidebar-nav');
@@ -468,7 +468,7 @@ async function lgSubmitRating(orderId) {
     ni.className = 'nav-item'; ni.id = 'navCarrierDash'; ni.style.display = 'none';
     ni.setAttribute('data-carrier-only', '');
     ni.setAttribute('onclick', "navigate('carrierDash',this)");
-    ni.innerHTML = '<span class="nav-icon">📊</span> Dashboard';
+    ni.innerHTML = '<span class="nav-icon">ðŸ“Š</span> Dashboard';
     nav.insertBefore(ni, nav.firstElementChild.nextSibling);
   }
 })();
@@ -477,11 +477,11 @@ function cdJob(o, open) {
   var id = Number(o.id);
   var from = [o.supplier_org || o.supplier_name, o.pickup_location].filter(Boolean).join(', ') || '-';
   var st = normalizeText(o.status), btn = '';
-  if (open) btn = '<button type="button" class="btn btn-primary btn-sm" onclick="carrierAccept(' + id + ')">✓ Accept</button>';
-  else if (st === 'confirmed') btn = '<button type="button" class="btn btn-primary btn-sm" onclick="setDeliveryStatus(' + id + ',\'In Transit\')">▶ Start delivery</button>';
-  else if (st === 'in transit') btn = '<button type="button" class="btn btn-primary btn-sm" onclick="setDeliveryStatus(' + id + ',\'Delivered\')">✓ Mark delivered</button>';
-  return '<div class="cd-job"><div><div class="t">' + escapeHtml(o.product_name || '-') + ' · ' + Number(o.quantity || 0).toLocaleString() + ' ' + escapeHtml(productUnitLabel(o.unit || 'kg')) + '</div>' +
-    '<div class="m">' + lgRef(id) + ' · From ' + escapeHtml(from) + ' → ' + escapeHtml(o.delivery_address || '-') + '</div></div>' +
+  if (open) btn = '<button type="button" class="btn btn-primary btn-sm" onclick="carrierAccept(' + id + ')">âœ“ Accept</button>';
+  else if (st === 'confirmed') btn = '<button type="button" class="btn btn-primary btn-sm" onclick="setDeliveryStatus(' + id + ',\'In Transit\')">â–¶ Start delivery</button>';
+  else if (st === 'in transit') btn = '<button type="button" class="btn btn-primary btn-sm" onclick="setDeliveryStatus(' + id + ',\'Delivered\')">âœ“ Mark delivered</button>';
+  return '<div class="cd-job"><div><div class="t">' + escapeHtml(o.product_name || '-') + ' Â· ' + Number(o.quantity || 0).toLocaleString() + ' ' + escapeHtml(productUnitLabel(o.unit || 'kg')) + '</div>' +
+    '<div class="m">' + lgRef(id) + ' Â· From ' + escapeHtml(from) + ' â†’ ' + escapeHtml(o.delivery_address || '-') + '</div></div>' +
     '<div class="b">' + btn + '<button type="button" class="btn btn-ghost btn-sm" onclick="lgDetails(' + id + ')">Details</button></div></div>';
 }
 async function loadCarrierDash() {
@@ -508,7 +508,7 @@ async function loadCarrierDash() {
     loadCarrierRatings();
   } catch (e) {
     var ol2 = document.getElementById('cdOpenList');
-    if (ol2) { ol2.className = 'cd-empty'; ol2.textContent = '⚠️ ' + (e.message || 'Could not load jobs.'); }
+    if (ol2) { ol2.className = 'cd-empty'; ol2.textContent = 'âš ï¸ ' + (e.message || 'Could not load jobs.'); }
   }
 }
 
@@ -524,7 +524,7 @@ async function loadCarrierRatings() {
     box.className = list.length ? '' : 'cd-empty';
     box.innerHTML = list.length ? list.map(function (v) {
       return '<div class="cd-job"><div><div class="t">' + lgStars(v.rating) + '</div><div class="m">' + escapeHtml(v.review_text || 'No written comment.') + '</div></div>' +
-        '<div class="m">' + escapeHtml(v.reviewer_name || 'Buyer') + ' · ' + lgRef(v.order_id) + '</div></div>';
+        '<div class="m">' + escapeHtml(v.reviewer_name || 'Buyer') + ' Â· ' + lgRef(v.order_id) + '</div></div>';
     }).join('') : 'No ratings yet.';
   } catch (e) { /* ratings are optional on the dashboard */ }
 }
@@ -537,9 +537,9 @@ async function loadCarrierRatings() {
 (function(){var s=document.createElement('script');s.src='admin-ui.js?v='+Date.now();document.body.appendChild(s);})();
 (function(){var s=document.createElement('script');s.src='admin-manage.js?v='+Date.now();document.body.appendChild(s);})();
 (function(){var s=document.createElement('script');s.src='admin-profile.js?v='+Date.now();document.body.appendChild(s);})();
-(function(){var s=document.createElement('script');s.src='admin-disputes.js?v='+Date.now();document.body.appendChild(s);})();
 (function(){var s=document.createElement('script');s.src='ux-extras.js?v='+Date.now();document.body.appendChild(s);})();
 (function(){var s=document.createElement('script');s.src='track-dash.js?v='+Date.now();document.body.appendChild(s);})();
 (function(){var s=document.createElement('script');s.src='role-cleanup.js?v='+Date.now();document.body.appendChild(s);})();
 (function(){var s=document.createElement('script');s.src='ui-tweaks.js?v='+Date.now();document.body.appendChild(s);})();
 (function(){var s=document.createElement('script');s.src='lang-more.js?v='+Date.now();document.body.appendChild(s);})();
+
